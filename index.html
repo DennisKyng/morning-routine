@@ -15,8 +15,14 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main id="routine" class="screen">
-    <video id="video" muted playsinline loop autoplay preload="auto" disablepictureinpicture></video>
+  <section id="welcome" class="screen card">
+    <img src="logo.svg" alt="" class="card-logo" width="140" height="140">
+    <h1 class="card-text">Welcome to your morning routine</h1>
+    <div id="countdown" class="countdown" aria-live="polite">5</div>
+  </section>
+
+  <main id="routine" class="screen" hidden>
+    <video id="video" muted playsinline loop preload="auto" disablepictureinpicture></video>
     <button id="back" class="back" type="button" aria-label="Previous exercise">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
@@ -24,10 +30,10 @@
     <div class="bar" role="progressbar" aria-label="Time remaining"><div id="fill" class="bar-fill"></div></div>
   </main>
 
-  <section id="finish" class="screen finish" hidden>
-    <img src="logo.svg" alt="" class="finish-logo" width="140" height="140">
+  <section id="finish" class="screen card" hidden>
+    <img src="logo.svg" alt="" class="card-logo" width="140" height="140">
     <p class="wordmark">Morning Routine</p>
-    <h1 class="finish-text">That's it. Your morning routine is done.</h1>
+    <h1 class="card-text">That's it. Your morning routine is done.</h1>
   </section>
 
   <script src="app.js"></script>

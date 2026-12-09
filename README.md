@@ -1,12 +1,12 @@
 # Morning Routine
 
-A single-screen web app you can install on your phone. Open it and six exercises play in a row as looping video, with a draining timer bar and a counter. After the last one, a finish screen appears. It needs no account and no network after the first load, and it stores nothing.
+A single-screen web app you can install on your phone. Open it and a welcome screen counts down from 5, then six exercises play in a row as looping video, with a draining timer bar and a counter. After the last one, a finish screen appears. It needs no account and no network after the first load, and it stores nothing.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | The page: the video, Back button, counter, timer bar, and finish screen |
+| `index.html` | The page: the welcome countdown, the video, Back button, counter, timer bar, and finish screen |
 | `styles.css` | All styling |
 | `app.js` | The routine config (top of file) and all behavior |
 | `sw.js` | Service worker: caches everything so it works offline |
@@ -26,6 +26,8 @@ const ROUTINE = [
 ```
 
 Change any `seconds` value and save. Each exercise can have its own length.
+
+The welcome countdown length is `WELCOME_SECONDS` (default 5), just below the routine array.
 
 **After any change, open `sw.js` and bump `VERSION`** (for example `"v1"` to `"v2"`). Otherwise phones keep the cached old copy. An installed copy picks up the update the next time it's opened with signal. It may take two launches before you see the change.
 

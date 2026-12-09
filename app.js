@@ -13,6 +13,8 @@ const ROUTINE = [
   { name: "Ballerina squats",            src: "clips/06-ballerina-squats.mp4",  seconds: 30 }
 ];
 
+const WELCOME_SECONDS = 5; // countdown on the welcome screen before exercise 1
+
 const FADE_MS = 150; // half of a 300 ms fade: out, swap clip, back in
 
 const video = document.getElementById("video");
@@ -21,6 +23,8 @@ const counter = document.getElementById("counter");
 const fill = document.getElementById("fill");
 const routineScreen = document.getElementById("routine");
 const finishScreen = document.getElementById("finish");
+const welcomeScreen = document.getElementById("welcome");
+const countdown = document.getElementById("countdown");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let index = 0;
@@ -29,6 +33,7 @@ let endAt = 0;          // performance.now() timestamp when the current exercise
 let remainingMs = 0;    // saved while paused
 let running = false;
 let finished = false;
+let inWelcome = true;
 let waitingForTap = false;
 let rafId = 0;
 let swapTimer = 0;
@@ -40,7 +45,13 @@ function tick(now) {
   if (!running) return;
   const remaining = endAt - now;
   if (remaining <= 0) {
-    advance(now);
+    if (inWelcome) startRoutine(now);
+    else advance(now);
+    return;
+  }
+  if (inWelcome) {
+    setCountdown(Math.ceil(remaining / 1000));
+    rafId = requestAnimationFrame(tick);
     return;
   }
   fill.style.transform = `scaleX(${remaining / totalMs})`;
@@ -56,6 +67,33 @@ function startTimer() {
 function stopTimer() {
   running = false;
   cancelAnimationFrame(rafId);
+}
+
+// ---- Welcome countdown --------------------------------------------------------
+
+function setCountdown(n) {
+  if (countdown.textContent === String(n)) return;
+  countdown.textContent = n;
+  countdown.classList.remove("pop");
+  void countdown.offsetWidth; // restart the animation
+  countdown.classList.add("pop");
+}
+
+function showWelcome() {
+  inWelcome = true;
+  totalMs = WELCOME_SECONDS * 1000;
+  endAt = performance.now() + totalMs;
+  remainingMs = totalMs;
+  setCountdown(WELCOME_SECONDS);
+  video.src = ROUTINE[0].src; // preload the first clip during the countdown
+}
+
+function startRoutine(now) {
+  inWelcome = false;
+  welcomeScreen.hidden = true;
+  routineScreen.hidden = false;
+  showExercise(0, now);
+  startTimer();
 }
 
 // ---- Exercises ---------------------------------------------------------------
@@ -75,11 +113,12 @@ function showExercise(i, now = performance.now()) {
 function loadClip(src) {
   clearTimeout(swapTimer);
   const swap = () => {
-    video.src = src;        // a new src always starts from the first frame
+    if (video.getAttribute("src") === src) video.currentTime = 0; // preloaded clip
+    else video.src = src;   // a new src always starts from the first frame
     video.classList.remove("fading");
     playVideo();
   };
-  if (reduceMotion.matches || !video.getAttribute("src")) {
+  if (reduceMotion.matches || !video.getAttribute("src") || video.paused) {
     swap();
   } else {
     video.classList.add("fading");
@@ -110,7 +149,7 @@ function advance(now) {
 }
 
 function goBack() {
-  if (index === 0 || finished) return;
+  if (index === 0 || finished || inWelcome) return;
   showExercise(index - 1);
   if (!waitingForTap && document.visibilityState === "visible") startTimer();
 }
@@ -139,7 +178,7 @@ function pause() {
 function resume() {
   if (finished || running || waitingForTap) return;
   endAt = performance.now() + remainingMs;
-  playVideo();
+  if (!inWelcome) playVideo();
   startTimer();
   requestWakeLock();
 }
@@ -187,6 +226,6 @@ if ("serviceWorker" in navigator) {
 
 // ---- Launch ----------------------------------------------------------------------
 
-showExercise(0);
+showWelcome();
 startTimer();
 requestWakeLock();

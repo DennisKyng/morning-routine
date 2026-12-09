@@ -1,5 +1,5 @@
 // Bump VERSION whenever any file changes, so phones pick up the new copy.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `morning-routine-${VERSION}`;
 
 const SHELL = [

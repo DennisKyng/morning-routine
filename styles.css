@@ -86,8 +86,8 @@ video.fading { opacity: 0; }
   will-change: transform;
 }
 
-/* Finish screen */
-.finish {
+/* Welcome and finish screens */
+.card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -96,7 +96,7 @@ video.fading { opacity: 0; }
   text-align: center;
   background: linear-gradient(180deg, var(--sun), var(--sun-light));
 }
-.finish-logo {
+.card-logo {
   width: 140px;
   height: 140px;
   border-radius: 31px;
@@ -108,7 +108,7 @@ video.fading { opacity: 0; }
   font-weight: 500;
   letter-spacing: 0.02em;
 }
-.finish-text {
+.card-text {
   margin: 40px 0 0;
   max-width: 14em;
   font-size: 30px;
@@ -117,6 +117,20 @@ video.fading { opacity: 0; }
   text-wrap: balance;
 }
 
+.countdown {
+  margin-top: 40px;
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.countdown.pop { animation: pop 400ms ease-out; }
+@keyframes pop {
+  from { transform: scale(1.25); opacity: 0.4; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   video { transition: none; }
+  .countdown.pop { animation: none; }
 }
