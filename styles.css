@@ -1,0 +1,122 @@
+:root {
+  --sun: #FF8C1A;
+  --sun-light: #FFB84D;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  color: #fff;
+  font-family: var(--font);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+}
+
+[hidden] { display: none !important; }
+
+/* Routine screen */
+video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+  transition: opacity 150ms ease;
+}
+video.fading { opacity: 0; }
+
+.back {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 12px);
+  left: calc(env(safe-area-inset-left) + 12px);
+  min-width: 48px;
+  height: 48px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+  color: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+.back:active { background: rgba(0, 0, 0, 0.6); }
+.back.is-hidden { visibility: hidden; }
+
+.counter {
+  position: absolute;
+  right: calc(env(safe-area-inset-right) + 16px);
+  bottom: calc(env(safe-area-inset-bottom) + 18px);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 8px rgba(0, 0, 0, 0.35);
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.bar-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--sun);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Finish screen */
+.finish {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--sun), var(--sun-light));
+}
+.finish-logo {
+  width: 140px;
+  height: 140px;
+  border-radius: 31px;
+  box-shadow: 0 8px 24px rgba(160, 70, 0, 0.25);
+}
+.wordmark {
+  margin: 16px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.finish-text {
+  margin: 40px 0 0;
+  max-width: 14em;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  video { transition: none; }
+}
