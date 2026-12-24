@@ -9,34 +9,38 @@
 // The service worker reads this list too, so clips named here work offline.
 // ---------------------------------------------------------------------------
 const SCHEDULE = {
+  // Shoulders, spine, hamstrings and more
   mon: [
     { name: "Exercise A", src: "clips/mon-a.mp4", seconds: 30 },
     { name: "Exercise B", src: "clips/mon-b.mp4", seconds: 30 }
   ],
+  // Flow 1
   tue: [
     { name: "Exercise A", src: "clips/tue-a.mp4", seconds: 30 },
     { name: "Exercise B", src: "clips/tue-b.mp4", seconds: 30 }
   ],
+  // Shoulders, ankles, knees
   wed: [
     { name: "Exercise A", src: "clips/wed-a.mp4", seconds: 30 },
     { name: "Exercise B", src: "clips/wed-b.mp4", seconds: 30 }
   ],
+  // Flow 2
   thu: [
     { name: "Exercise A", src: "clips/thu-a.mp4", seconds: 30 },
     { name: "Exercise B", src: "clips/thu-b.mp4", seconds: 30 }
   ],
+  // Shoulders, spine, hamstrings and more
   fri: [
     { name: "Exercise A", src: "clips/fri-a.mp4", seconds: 30 },
     { name: "Exercise B", src: "clips/fri-b.mp4", seconds: 30 }
   ],
+  // Flow 3
   sat: [
     { name: "Exercise A", src: "clips/sat-a.mp4", seconds: 30 },
     { name: "Exercise B", src: "clips/sat-b.mp4", seconds: 30 }
   ],
-  sun: [
-    { name: "Exercise A", src: "clips/sun-a.mp4", seconds: 30 },
-    { name: "Exercise B", src: "clips/sun-b.mp4", seconds: 30 }
-  ]
+  // Rest day
+  sun: []
 };
 
 // Everything below is behavior. sw.js also loads this file, to read SCHEDULE,
