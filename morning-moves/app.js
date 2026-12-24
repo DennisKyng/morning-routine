@@ -62,10 +62,18 @@ const SCHEDULE = {
     { name: "Dragon Squat", src: "clips/fri-07-dragon-squat.mp4", seconds: 80 }, // 1x10 per leg
     { name: "Knee Drives", src: "clips/fri-08-knee-drives.mp4", seconds: 60 } // 1x10 per side
   ],
-  // Day 6: Shoulders, spine, hamstrings, hips, wrists (placeholders)
+  // Day 6: Shoulders, spine, hamstrings, hips, wrists
   sat: [
-    { name: "Exercise A", src: "clips/sat-a.mp4", seconds: 30 },
-    { name: "Exercise B", src: "clips/sat-b.mp4", seconds: 30 }
+    { name: "Passive Hang", src: "clips/sat-01-passive-hang.mp4", seconds: 90 }, // 1x90 sec, no bar: Squat Overhead Reachouts
+    { name: "Standing Pullover", src: "clips/sat-02-standing-pullover.mp4", seconds: 60 }, // 1x8-10, 2 sec pause at the bottom
+    { name: "Jefferson Curl", src: "clips/sat-03-jefferson-curl.mp4", seconds: 60 }, // 1x5, 5 sec lowering
+    { name: "Tabletop Crossovers", src: "clips/sat-04-tabletop-crossovers.mp4", seconds: 60 }, // 1x5 per side
+    { name: "Single Leg Goodmorning", src: "clips/sat-05-single-leg-goodmorning.mp4", seconds: 80 }, // 1x10 per leg
+    { name: "Seated Good Morning", src: "clips/sat-06-seated-good-morning.mp4", seconds: 60 }, // 1x10
+    { name: "90/90 Transitions", src: "clips/sat-07-90-90-transitions.mp4", seconds: 80 }, // 1x10 per side
+    { name: "Horse Stance Squats", src: "clips/sat-08-horse-stance-squats.mp4", seconds: 60 }, // 1x10
+    { name: "Palm Peel Aways", src: "clips/sat-09-palm-peel-aways.mp4", seconds: 60 }, // 2x10
+    { name: "Forearm Extensions", src: "clips/sat-10-forearm-extensions.mp4", seconds: 60 } // 2x10
   ],
   // Rest day
   sun: []
