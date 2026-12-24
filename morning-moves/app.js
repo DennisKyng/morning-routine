@@ -45,8 +45,16 @@ const SCHEDULE = {
   ],
   // Shoulders, spine, hamstrings, hips, wrists
   fri: [
-    { name: "Exercise A", src: "clips/fri-a.mp4", seconds: 30 },
-    { name: "Exercise B", src: "clips/fri-b.mp4", seconds: 30 }
+    { name: "Shoulder Protocol", src: "clips/fri-01-shoulder-protocol.mp4", seconds: 90 }, // 1x20 per move, light or no weight, no pauses
+    { name: "Shoulder Extensions", src: "clips/fri-02-shoulder-extensions.mp4", seconds: 80 }, // 1x8-10, super slow
+    { name: "Thoracic Extensions", src: "clips/fri-03-thoracic-extensions.mp4", seconds: 80 }, // 1x10, 5 per side, 2 sec pause top and bottom
+    { name: "Box Stretch", src: "clips/fri-04-box-stretch.mp4", seconds: 60 }, // 1x10
+    { name: "Single Leg RDL", src: "clips/fri-05-single-leg-rdl.mp4", seconds: 80 }, // 1x10 per leg
+    { name: "Hamstring Curls", src: "clips/fri-06-hamstring-curls.mp4", seconds: 60 }, // 1x10, slow
+    { name: "Cossack Squat", src: "clips/fri-07-cossack-squat.mp4", seconds: 80 }, // 1x10 per leg
+    { name: "Back Hip Pulse", src: "clips/fri-08-back-hip-pulse.mp4", seconds: 80 }, // 1x10 per leg, 10 sec pause on last rep
+    { name: "Forearm Extensions", src: "clips/fri-09-forearm-extensions.mp4", seconds: 60 }, // 2x10
+    { name: "Wrist Active Stretch", src: "clips/fri-10-wrist-active-stretch.mp4", seconds: 90 } // 2x10 per side
   ],
   // Flow 3
   sat: [
