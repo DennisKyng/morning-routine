@@ -11,10 +11,10 @@ It is plain HTML, CSS and JavaScript with no build step. It is separate from the
 
 Until a clip exists, its exercise shows a black screen while the timer runs. Use only footage you made or have permission to use.
 
-Clips fill the whole screen and are cropped to fit, so portrait works best. To prepare a video (720 x 1280, no audio):
+Clips fill the whole screen and are cropped to fit, so portrait works best. To prepare a video (720 x 1560, no audio):
 
 ```bash
-ffmpeg -i in.mov -an -vf "scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280" -c:v libx264 -crf 24 -pix_fmt yuv420p -movflags +faststart clips/mon-a.mp4
+ffmpeg -i in.mov -an -vf "scale=720:1560:force_original_aspect_ratio=increase,crop=720:1560" -c:v libx264 -crf 24 -pix_fmt yuv420p -movflags +faststart clips/mon-a.mp4
 ```
 
 Export GIFs set to loop forever. MP4 is much smaller and smoother.
