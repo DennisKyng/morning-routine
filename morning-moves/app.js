@@ -9,10 +9,18 @@
 // The service worker reads this list too, so clips named here work offline.
 // ---------------------------------------------------------------------------
 const SCHEDULE = {
-  // Shoulders, spine, hamstrings and more
+  // Shoulders, spine, hamstrings, hips, wrists
   mon: [
-    { name: "Exercise A", src: "clips/mon-a.mp4", seconds: 30 },
-    { name: "Exercise B", src: "clips/mon-b.mp4", seconds: 30 }
+    { name: "Passive Hang", src: "clips/mon-01-passive-hang.mp4", seconds: 60 }, // 1x60 sec, no bar: Squat Overhead Reachouts
+    { name: "Shoulder Dislocates", src: "clips/mon-02-shoulder-dislocates.mp4", seconds: 60 }, // 1x10-12
+    { name: "Jefferson Curl", src: "clips/mon-03-jefferson-curl.mp4", seconds: 60 }, // 1x5, 5 sec lowering
+    { name: "Thoracic Rotations", src: "clips/mon-04-thoracic-rotations.mp4", seconds: 60 }, // 1x10, 5 per side
+    { name: "Single Leg Goodmorning", src: "clips/mon-05-single-leg-goodmorning.mp4", seconds: 100 }, // 1x10 per leg, 10 sec pause on last rep
+    { name: "Hamstring Walkouts", src: "clips/mon-06-hamstring-walkouts.mp4", seconds: 80 }, // 1x10, slow
+    { name: "Active Pigeon", src: "clips/mon-07-active-pigeon.mp4", seconds: 100 }, // 1x10 per leg, 10 sec pause on last rep
+    { name: "Horse Stance Squats", src: "clips/mon-08-horse-stance-squats.mp4", seconds: 60 }, // 1x10
+    { name: "Wrist Rocks", src: "clips/mon-09-wrist-rocks.mp4", seconds: 90 }, // 2x10 each direction
+    { name: "Palm Peel Aways", src: "clips/mon-10-palm-peel-aways.mp4", seconds: 60 } // 2x10
   ],
   // Flow 1
   tue: [
@@ -29,7 +37,7 @@ const SCHEDULE = {
     { name: "Exercise A", src: "clips/thu-a.mp4", seconds: 30 },
     { name: "Exercise B", src: "clips/thu-b.mp4", seconds: 30 }
   ],
-  // Shoulders, spine, hamstrings and more
+  // Shoulders, spine, hamstrings, hips, wrists
   fri: [
     { name: "Exercise A", src: "clips/fri-a.mp4", seconds: 30 },
     { name: "Exercise B", src: "clips/fri-b.mp4", seconds: 30 }
