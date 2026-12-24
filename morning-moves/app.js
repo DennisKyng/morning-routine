@@ -1,0 +1,271 @@
+// ---------------------------------------------------------------------------
+// SCHEDULE. This is the only place content lives. Edit it to change a day.
+//
+//   name     for your reference only, never shown on screen
+//   src      a file in clips/: .mp4 or .gif
+//   seconds  how long the exercise lasts
+//
+// A day can have any number of exercises. An empty array, [], is a rest day.
+// The service worker reads this list too, so clips named here work offline.
+// ---------------------------------------------------------------------------
+const SCHEDULE = {
+  mon: [
+    { name: "Exercise A", src: "clips/mon-a.mp4", seconds: 30 },
+    { name: "Exercise B", src: "clips/mon-b.mp4", seconds: 30 }
+  ],
+  tue: [
+    { name: "Exercise A", src: "clips/tue-a.mp4", seconds: 30 },
+    { name: "Exercise B", src: "clips/tue-b.mp4", seconds: 30 }
+  ],
+  wed: [
+    { name: "Exercise A", src: "clips/wed-a.mp4", seconds: 30 },
+    { name: "Exercise B", src: "clips/wed-b.mp4", seconds: 30 }
+  ],
+  thu: [
+    { name: "Exercise A", src: "clips/thu-a.mp4", seconds: 30 },
+    { name: "Exercise B", src: "clips/thu-b.mp4", seconds: 30 }
+  ],
+  fri: [
+    { name: "Exercise A", src: "clips/fri-a.mp4", seconds: 30 },
+    { name: "Exercise B", src: "clips/fri-b.mp4", seconds: 30 }
+  ],
+  sat: [
+    { name: "Exercise A", src: "clips/sat-a.mp4", seconds: 30 },
+    { name: "Exercise B", src: "clips/sat-b.mp4", seconds: 30 }
+  ],
+  sun: [
+    { name: "Exercise A", src: "clips/sun-a.mp4", seconds: 30 },
+    { name: "Exercise B", src: "clips/sun-b.mp4", seconds: 30 }
+  ]
+};
+
+// Everything below is behavior. sw.js also loads this file, to read SCHEDULE,
+// and there is no document there, so the app itself only starts in a page.
+if (typeof document !== "undefined") startApp();
+
+function startApp() {
+  const DAYS = [
+    ["mon", "Monday"], ["tue", "Tuesday"], ["wed", "Wednesday"], ["thu", "Thursday"],
+    ["fri", "Friday"], ["sat", "Saturday"], ["sun", "Sunday"]
+  ];
+  const FADE_MS = 300; // matches the .layer transition in styles.css
+
+  const $ = (id) => document.getElementById(id);
+  const screens = { picker: $("picker"), routine: $("routine"), finish: $("finish") };
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let exercises = [];
+  let index = 0;
+  let totalMs = 0;
+  let endAt = 0;         // performance.now() time when the current exercise ends
+  let remainingMs = 0;   // saved while the page is hidden
+  let inRoutine = false;
+  let rafId = 0;
+  let wakeLock = null;
+
+  function show(name) {
+    for (const key in screens) screens[key].hidden = key !== name;
+  }
+
+  // ---- Day picker ----------------------------------------------------------
+
+  function renderPicker() {
+    const today = DAYS[(new Date().getDay() + 6) % 7][0]; // getDay(): 0 is Sunday
+    $("days").replaceChildren(...DAYS.map(([key, label]) => {
+      const count = SCHEDULE[key].length;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "day";
+      button.dataset.day = key;
+      button.disabled = count === 0;
+      button.textContent =
+        `${label} · ${count === 0 ? "Rest day" : count === 1 ? "1 exercise" : `${count} exercises`}`;
+      if (key === today) button.setAttribute("aria-current", "date");
+      button.addEventListener("click", () => openDay(key));
+      return button;
+    }));
+  }
+
+  function goToPicker() {
+    stopRoutine();
+    renderPicker();
+    show("picker");
+  }
+
+  // ---- Media ---------------------------------------------------------------
+  // Two stacked layers take turns: one plays while the other loads the next
+  // clip, so each change is immediate. The same two <video> elements are reused
+  // because iOS only trusts elements that were first played during a tap.
+
+  const layers = [...document.querySelectorAll(".layer")].map((el) => ({
+    el, video: el.querySelector("video"), img: el.querySelector("img"),
+    src: null, gif: null, url: null
+  }));
+  let front = layers[0];
+  let back = layers[1];
+  let fadeTimer = 0;
+
+  const isGif = (src) => /\.gif(?:[?#]|$)/i.test(src);
+
+  function unload(layer) {
+    layer.src = layer.gif = null;
+    layer.video.pause();
+    if (layer.video.hasAttribute("src")) {
+      layer.video.removeAttribute("src");
+      layer.video.load();
+    }
+    layer.img.removeAttribute("src");
+    if (layer.url) URL.revokeObjectURL(layer.url);
+    layer.url = null;
+  }
+
+  function load(layer, src) {
+    unload(layer);
+    layer.src = src;
+    const gif = isGif(src);
+    layer.img.hidden = !gif;
+    layer.video.hidden = gif;
+    if (gif) {
+      layer.gif = fetch(src).then((r) => (r.ok ? r.blob() : null)).catch(() => null);
+    } else {
+      layer.video.src = src;
+      layer.video.load();
+    }
+  }
+
+  function play(layer) {
+    if (layer.gif) {
+      // A GIF only restarts reliably from frame 1 when it gets a new URL.
+      const gif = layer.gif;
+      gif.then((blob) => {
+        if (!blob || layer.gif !== gif || layer.url) return;
+        layer.url = URL.createObjectURL(blob);
+        layer.img.src = layer.url;
+      });
+    } else {
+      // A missing or blocked clip leaves a black screen; the timer carries on.
+      layer.video.play().catch(() => {});
+    }
+  }
+
+  function showMedia(i) {
+    clearTimeout(fadeTimer);
+    [front, back] = [back, front];
+    if (front.src !== exercises[i].src) load(front, exercises[i].src);
+    if (front.video.currentTime > 0) front.video.currentTime = 0;
+    front.el.classList.add("on");
+    back.el.classList.remove("on");
+    play(front);
+
+    const next = exercises[i + 1];
+    const loadNext = () => (next ? load(back, next.src) : unload(back));
+    if (i === 0 || reduceMotion.matches) loadNext();
+    else fadeTimer = setTimeout(loadNext, FADE_MS);
+  }
+
+  // ---- Routine and timer ---------------------------------------------------
+
+  function openDay(key) {
+    exercises = SCHEDULE[key];
+    if (!exercises.length) return;
+    inRoutine = true;
+    show("routine");
+    showExercise(0, performance.now());
+    // Still inside the tap: play and pause the waiting video once, so iOS lets
+    // it start by itself later.
+    if (back.src && !back.gif) {
+      back.video.play().catch(() => {});
+      back.video.pause();
+    }
+    rafId = requestAnimationFrame(tick);
+    requestWakeLock();
+  }
+
+  function showExercise(i, now) {
+    index = i;
+    totalMs = exercises[i].seconds * 1000;
+    endAt = now + totalMs;
+    $("counter").textContent = `${i + 1} / ${exercises.length}`;
+    drawBar(totalMs);
+    showMedia(i);
+  }
+
+  function drawBar(remaining) {
+    const fraction = Math.min(1, Math.max(0, remaining / totalMs));
+    $("fill").style.transform = `scaleX(${fraction})`;
+  }
+
+  function tick() {
+    const now = performance.now();
+    if (now >= endAt) {
+      if (index === exercises.length - 1) return finish();
+      showExercise(index + 1, now);
+    } else {
+      drawBar(endAt - now);
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function stopRoutine() {
+    inRoutine = false;
+    cancelAnimationFrame(rafId);
+    clearTimeout(fadeTimer);
+    for (const layer of layers) {
+      unload(layer);
+      layer.el.classList.remove("on");
+    }
+    releaseWakeLock();
+  }
+
+  function finish() {
+    stopRoutine();
+    show("finish");
+  }
+
+  $("back").addEventListener("click", goToPicker);
+  screens.finish.addEventListener("click", goToPicker);
+
+  // ---- Pause while hidden --------------------------------------------------
+
+  document.addEventListener("visibilitychange", () => {
+    const hidden = document.visibilityState === "hidden";
+    if (!inRoutine) {
+      // The app can stay open for days, so "today" may have changed.
+      if (!hidden) renderPicker();
+    } else if (hidden) {
+      cancelAnimationFrame(rafId);
+      remainingMs = Math.max(0, endAt - performance.now());
+      front.video.pause();
+    } else {
+      cancelAnimationFrame(rafId);
+      endAt = performance.now() + remainingMs;
+      play(front);
+      rafId = requestAnimationFrame(tick);
+      requestWakeLock(); // the system drops the lock whenever the page is hidden
+    }
+  });
+
+  // ---- Screen Wake Lock ----------------------------------------------------
+
+  async function requestWakeLock() {
+    try {
+      const lock = await navigator.wakeLock.request("screen");
+      if (!inRoutine || (wakeLock && !wakeLock.released)) lock.release();
+      else wakeLock = lock;
+    } catch {
+      // Unavailable or refused: carry on without it.
+    }
+  }
+
+  function releaseWakeLock() {
+    if (wakeLock) wakeLock.release().catch(() => {});
+    wakeLock = null;
+  }
+
+  // ---- Launch --------------------------------------------------------------
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
+  }
+  renderPicker();
+}
