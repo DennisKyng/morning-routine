@@ -29,8 +29,14 @@ const SCHEDULE = {
   ],
   // Shoulders, ankles, knees
   wed: [
-    { name: "Exercise A", src: "clips/wed-a.mp4", seconds: 30 },
-    { name: "Exercise B", src: "clips/wed-b.mp4", seconds: 30 }
+    { name: "Shoulder Protocol", src: "clips/wed-01-shoulder-protocol.mp4", seconds: 180 }, // 2x20 per move, light or no weight, no pauses
+    { name: "Shoulder Extensions", src: "clips/wed-02-shoulder-extensions.mp4", seconds: 80 }, // 1x8-10, super slow
+    { name: "Toe Squats", src: "clips/wed-03-toe-squats.mp4", seconds: 60 }, // 1x20
+    { name: "Ankle Rolls in Squat", src: "clips/wed-04-ankle-rolls-in-squat.mp4", seconds: 60 }, // 1x10
+    { name: "Single Leg Balance", src: "clips/wed-05-single-leg-balance.mp4", seconds: 120 }, // 1x60 sec per leg, switch at halfway
+    { name: "Single Leg Squat to Box", src: "clips/wed-06-single-leg-squat-to-box.mp4", seconds: 80 }, // 1x10
+    { name: "Knee Drives", src: "clips/wed-07-knee-drives.mp4", seconds: 60 }, // 1x10 per side
+    { name: "Side Step Ups", src: "clips/wed-08-side-step-ups.mp4", seconds: 80 } // 1x10 per leg
   ],
   // Flow 2
   thu: [
